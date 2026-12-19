@@ -1,6 +1,6 @@
 # Halon, as a token sheet
 
-[`halon.ots.json`](halon.ots.json) is the Halon style written as a token sheet for the Open Theming
+[`halon.otheme.json`](halon.otheme.json) is the Halon style written as a token sheet for the Open Theming
 Schema, version 0.1 (a draft).
 
 Halon's own repository is the source of the values: <https://github.com/x-tech-laboratories/Halon>. This file is
