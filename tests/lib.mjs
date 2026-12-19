@@ -13,7 +13,7 @@ export function exampleFiles() {
   for (const d of readdirSync(dir, { withFileTypes: true })) {
     if (!d.isDirectory()) continue;
     for (const f of readdirSync(join(dir, d.name))) {
-      if (f.endsWith('.resolver.json')) out.push(join(dir, d.name, f));
+      if (f.endsWith('.ots.json')) out.push(join(dir, d.name, f));
     }
   }
   return out;

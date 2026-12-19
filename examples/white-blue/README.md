@@ -1,6 +1,6 @@
 # White Blue, as a token sheet (work in progress)
 
-[`white-blue.resolver.json`](white-blue.resolver.json) is a token sheet for the Open Theming Schema, version 0.1
+[`white-blue.ots.json`](white-blue.ots.json) is a token sheet for the Open Theming Schema, version 0.1
 (a draft). Its only source is the Joplin "White Theme" plugin, which is in the Halon repository
 (<https://github.com/x-tech-laboratories/Halon>, folder `joplin-white`). This file is an example copy.
 
