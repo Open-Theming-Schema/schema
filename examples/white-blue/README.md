@@ -37,7 +37,6 @@ The theme sets one font, `"Noto Sans", sans-serif`, and a list item height of 35
 | `accent.default` | `#00acff` | `--color-accent` |
 | `metrics.row.height` | 35px | the default of the item height setting |
 | `font.interface` | `Noto Sans`, `sans-serif` | the theme's font |
-| `metrics.icon-button.size`, `metrics.title-bar.height`, `metrics.border.width`, `metrics.focus-ring.width`, `metrics.duration.*`, `font.size.*`, `font.line-height.*` | Halon's values | the Joplin theme does not define these. Halon's values are used as a placeholder |
 
 ## Not yet chosen
 
@@ -65,6 +64,6 @@ value for each.
 
 - The theme has no dark scheme. The `dark` context is empty (`[]`), so the dark scheme is the same as the light
   scheme. The `light` context is empty too, because every role is in `base`.
-- Optional roles other than those in the table above are left out: the theme defines no
-  `shell`, `syntax`, `chart`, `terminal` colours, no spacing scale and no monospace font. The theme's own font sizes
-  (16px and 20px) and corner radii (5px and 3px) are not used.
+- Optional groups other than `metrics.row.height` and `font.interface` are left out: the theme defines no
+  `shell`, `syntax`, `chart`, `terminal` colours, no spacing scale and no monospace font. The theme's font sizes
+  (16px and 20px) and corner radii (5px and 3px) are not yet matched to roles, so they are not used.

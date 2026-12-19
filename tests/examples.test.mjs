@@ -68,7 +68,7 @@ for (const file of files) {
         }
         if (tok.$type === 'duration') {
           assert.deepEqual(Object.keys(tok.$value).sort(), ['unit', 'value'], path);
-          assert.ok(['ms', 's'].includes(tok.$value.unit), `${path} unit`);
+          assert.equal(tok.$value.unit, 'ms', `${path} unit`);
           assert.equal(typeof tok.$value.value, 'number', `${path} value`);
         }
         if (tok.$type === 'number') assert.equal(typeof tok.$value, 'number', `${path} value`);
