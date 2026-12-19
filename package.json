@@ -1,0 +1,14 @@
+{
+  "name": "open-theming-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Open Theming Schema: which tokens a theme has, and what each means. Version 0.1 is a draft.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
