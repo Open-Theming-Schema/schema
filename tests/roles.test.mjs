@@ -30,7 +30,7 @@ test('spec/0.1.md mentions every role path', () => {
 
 test('spec/0.1.md names the open questions and the planned work', () => {
   const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
-  for (const s of ['OPEN QUESTION', 'Planned', 'density', 'not affiliated with or endorsed by', 'DRAFT']) {
+  for (const s of ['Open questions', 'Planned', 'density', 'not affiliated with or endorsed by', 'DRAFT']) {
     assert.ok(spec.includes(s), `spec does not say "${s}"`);
   }
   assert.ok(!/W3C standard/i.test(spec));
