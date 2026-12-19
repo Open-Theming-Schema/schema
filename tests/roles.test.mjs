@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { roles, rolesFile, root } from './lib.mjs';
+
+test('roles.json is well formed', () => {
+  assert.equal(rolesFile.schema, '0.1');
+  const seen = new Set();
+  for (const r of roles) {
+    assert.ok(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(r.path), `bad path ${r.path}`);
+    assert.ok(!seen.has(r.path), `duplicate ${r.path}`);
+    seen.add(r.path);
+    assert.ok(['color', 'dimension', 'fontFamily'].includes(r.$type), `bad type ${r.path}`);
+    assert.equal(typeof r.core, 'boolean', r.path);
+    assert.equal(r.group, r.path.split('.')[0], r.path);
+    assert.ok(r.description.length > 0, r.path);
+  }
+});
+
+test('every core role is a colour', () => {
+  for (const r of roles.filter((x) => x.core)) assert.equal(r.$type, 'color', r.path);
+});
+
+test('spec/0.1.md mentions every role path', () => {
+  const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
+  const missing = roles.filter((r) => !spec.includes('`' + r.path + '`')).map((r) => r.path);
+  assert.deepEqual(missing, []);
+});
+
+test('spec/0.1.md names the open questions and the planned work', () => {
+  const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
+  for (const s of ['OPEN QUESTION', 'Planned', 'density', 'not affiliated with or endorsed by', 'DRAFT']) {
+    assert.ok(spec.includes(s), `spec does not say "${s}"`);
+  }
+  assert.ok(!/W3C standard/i.test(spec));
+});

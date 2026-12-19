@@ -36,6 +36,17 @@ Design Tokens Community Group or the W3C.
 - A reader ignores a token it does not know, and uses its own default for a token a sheet leaves out.
 - A sheet is one self-contained file.
 
+## What is here
+
+- [`spec/0.1.md`](spec/0.1.md): the written specification, version 0.1 (a draft).
+- [`schema/0.1/roles.json`](schema/0.1/roles.json): every role as data: its path, type, whether it is core, its
+  group and its meaning. The tests read this file.
+- [`examples/halon`](examples/halon): the Halon style as a token sheet.
+- [`examples/white-blue`](examples/white-blue): a second example, from the Joplin "White Theme". It is a work in
+  progress.
+- [`tests`](tests): run `npm test` (Node 24 or later, no dependencies). They check that the examples follow the
+  spec and that the spec mentions every role.
+
 ## Related
 
 - [generator](https://github.com/Open-Theming-Schema/generator): turns a token sheet into themes for desktop

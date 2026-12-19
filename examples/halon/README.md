@@ -1,0 +1,46 @@
+# Halon, as a token sheet
+
+[`halon.resolver.json`](halon.resolver.json) is the Halon style written as a token sheet for the Open Theming
+Schema, version 0.1 (a draft).
+
+Halon's own repository is the source of the values: <https://github.com/x-tech-laboratories/Halon>. This file is
+an example copy, taken from its design guide (section 3), its GTK token files (`_tokens-light.css` and
+`_tokens-dark.css`), its web tokens (`web/_tokens.css`) and its terminal palettes (`tilix/`). If the two
+differ, Halon's repository is right.
+
+## What it shows
+
+- Roles with the same value in both schemes are in `base`. Roles that differ are in `light` and `dark`.
+- Where Halon's token points at another, the sheet keeps an alias: `surface.navigation` is
+  `{surface.secondary}`, `border.focus` is `{accent.default}`, and `chart.series.1` is `{accent.default}`.
+  In the light scheme `shell.default` is `{surface.secondary}` and `shell.card` is `{surface.default}`; in the
+  dark scheme they have their own colours.
+- `badge-experimental` is not a role of the schema. It is an extra token of this style, outside the schema's
+  groups, to show rule 5: a reader that does not know it ignores it.
+
+## Values taken from somewhere other than the GTK token files
+
+- `status.info` is `#0369a1` (light) and `#38bdf8` (dark). Halon's GTK files have no info colour. Only the web
+  tokens have it.
+- `chart.series.2` to `chart.series.6` are from the web tokens. Halon has six series, so `chart.series.7` and
+  `chart.series.8` are left out.
+- The `terminal` colours are from the terminal palettes in `tilix/`. They match the table in section 3.8 of the
+  design guide.
+- `metrics` and `font` are from the web tokens. `font.interface` and `font.monospace` are the font lists of
+  `--font-family-interface` and `--font-family-monospace`.
+
+## Where Halon's sources disagree
+
+- `surface.overlay`: the GTK files and the design guide say `rgba(15, 23, 42, 0.45)` (light) and
+  `rgba(0, 0, 0, 0.6)` (dark). The web tokens use `rgba(15, 23, 42, 0.4)` in both schemes. This sheet follows the
+  GTK files and the design guide.
+- `shadow.*`: the web tokens draw `card` with a second, fainter layer. A sheet gives one colour per role, so
+  only the first layer's colour is used. It matches the design guide.
+- Halon's generated `tokens.json` rounds alpha to 8-bit hex (for example `0.45` is `#0f172a73`). This sheet uses
+  the exact alpha from the CSS and the design guide.
+
+## Left out
+
+Every optional group of the schema has values in Halon, except `chart.series.7` and `chart.series.8` (see above).
+Halon tokens that have no role in the schema are not in the sheet: `--row-selected`, the `--fill-*` colours,
+`--frame-height`, `--sidebar-width`, the text sizes, the line heights, the layers and the durations.
