@@ -66,4 +66,4 @@ value for each.
   scheme. The `light` context is empty too, because every role is in `base`.
 - Optional groups other than `metrics.row.height` and `font.interface` are left out: the theme defines no
   `shell`, `syntax`, `chart`, `terminal` colours, no spacing scale and no monospace font. The theme's font sizes
-  (16px and 20px) and corner radii (5px and 3px) have no matching role in the schema, so they are not used.
+  (16px and 20px) and corner radii (5px and 3px) are not yet matched to roles, so they are not used.

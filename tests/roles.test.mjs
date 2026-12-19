@@ -11,7 +11,7 @@ test('roles.json is well formed', () => {
     assert.ok(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(r.path), `bad path ${r.path}`);
     assert.ok(!seen.has(r.path), `duplicate ${r.path}`);
     seen.add(r.path);
-    assert.ok(['color', 'dimension', 'fontFamily'].includes(r.$type), `bad type ${r.path}`);
+    assert.ok(['color', 'dimension', 'duration', 'number', 'fontFamily'].includes(r.$type), `bad type ${r.path}`);
     assert.equal(typeof r.core, 'boolean', r.path);
     assert.equal(r.group, r.path.split('.')[0], r.path);
     assert.ok(r.description.length > 0, r.path);
@@ -34,4 +34,36 @@ test('spec/0.1.md names the open questions and the planned work', () => {
     assert.ok(spec.includes(s), `spec does not say "${s}"`);
   }
   assert.ok(!/W3C standard/i.test(spec));
+});
+
+test('the new optional roles are in roles.json with their types', () => {
+  const want = {
+    'metrics.icon-button.size': 'dimension', 'metrics.title-bar.height': 'dimension',
+    'metrics.border.width': 'dimension', 'metrics.focus-ring.width': 'dimension',
+    'metrics.duration.fast': 'duration', 'metrics.duration.slow': 'duration',
+    'font.size.label': 'dimension', 'font.size.caption': 'dimension', 'font.size.control': 'dimension',
+    'font.size.prose': 'dimension', 'font.size.h3': 'dimension', 'font.size.h2': 'dimension', 'font.size.h1': 'dimension',
+    'font.line-height.interface': 'dimension', 'font.line-height.body': 'number',
+  };
+  for (const [path, type] of Object.entries(want)) {
+    const r = roles.find((x) => x.path === path);
+    assert.ok(r, `${path} missing`);
+    assert.equal(r.$type, type, path);
+    assert.equal(r.core, false, path);
+  }
+});
+
+test('vendors.json is well formed and the spec lists every known name', () => {
+  const file = JSON.parse(readFileSync(join(root, 'schema/0.1/vendors.json'), 'utf8'));
+  const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
+  assert.equal(file.schema, '0.1');
+  assert.ok(file.vendors.some((v) => v.name === 'x-app'));
+  const seen = new Set();
+  for (const v of file.vendors) {
+    assert.match(v.name, /^[a-z0-9-]+$/, `bad vendor name ${v.name}`);
+    assert.ok(!seen.has(v.name), `duplicate ${v.name}`);
+    seen.add(v.name);
+    assert.ok(v.description.length > 0, v.name);
+    assert.ok(spec.includes('`' + v.name + '`'), `spec does not list ${v.name}`);
+  }
 });

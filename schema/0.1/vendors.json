@@ -1,0 +1,7 @@
+{
+  "schema": "0.1",
+  "description": "The known sub-group names of the reserved vendor group, version 0.1 (DRAFT). A reader ignores a name it does not know.",
+  "vendors": [
+    { "name": "x-app", "description": "X-App." }
+  ]
+}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { basename } from 'node:path';
-import { roles, exampleFiles, read, resolveSheet, walk, isToken } from './lib.mjs';
+import { checkVendor, roles, exampleFiles, read, resolveSheet, walk, isToken } from './lib.mjs';
 
 const files = exampleFiles();
 const core = roles.filter((r) => r.core);
@@ -30,6 +30,8 @@ for (const file of files) {
       assert.ok(['$schema', 'version', 'name', 'description', 'sets', 'modifiers', 'resolutionOrder'].includes(k), `unexpected root key ${k}`);
     }
   });
+
+  test(`${name}: the vendor group follows its rules`, () => assert.deepEqual(checkVendor(read(file)), []));
 
   test(`${name}: states the schema version "0.1"`, () => {
     const s = read(file);
@@ -64,6 +66,12 @@ for (const file of files) {
           assert.equal(tok.$value.unit, 'px', `${path} unit`);
           assert.equal(typeof tok.$value.value, 'number', `${path} value`);
         }
+        if (tok.$type === 'duration') {
+          assert.deepEqual(Object.keys(tok.$value).sort(), ['unit', 'value'], path);
+          assert.equal(tok.$value.unit, 'ms', `${path} unit`);
+          assert.equal(typeof tok.$value.value, 'number', `${path} value`);
+        }
+        if (tok.$type === 'number') assert.equal(typeof tok.$value, 'number', `${path} value`);
         if (tok.$type === 'fontFamily') {
           const v = Array.isArray(tok.$value) ? tok.$value : [tok.$value];
           assert.ok(v.length > 0 && v.every((x) => typeof x === 'string' && x.length > 0), `${path} font`);
