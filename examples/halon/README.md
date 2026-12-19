@@ -28,6 +28,11 @@ differ, Halon's repository is right.
   design guide.
 - `metrics` and `font` are from the web tokens. `font.interface` and `font.monospace` are the font lists of
   `--font-family-interface` and `--font-family-monospace`.
+- The new metrics and font roles are from section 4.1 of the design guide: `--icon-button-size`, `--frame-height`
+  (as `metrics.title-bar.height`), `--border-width`, `--focus-ring-width`, `--duration-fast` and
+  `--duration-slow`, the `--text-*` scale, `--line-height-ui` (as `font.line-height.interface`) and
+  `--line-height-body`.
+- `vendor.x-app.top-bar.height` (49px) is X-App's own value. It is not a schema role.
 
 ## Where Halon's sources disagree
 

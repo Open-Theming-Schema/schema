@@ -64,11 +64,42 @@
             "$type": "dimension",
             "row": {
               "height": { "$value": { "value": 35, "unit": "px" } }
+            },
+            "icon-button": {
+              "size": { "$value": { "value": 32, "unit": "px" } }
+            },
+            "title-bar": {
+              "height": { "$value": { "value": 34, "unit": "px" } }
+            },
+            "border": {
+              "width": { "$value": { "value": 1, "unit": "px" } }
+            },
+            "focus-ring": {
+              "width": { "$value": { "value": 3, "unit": "px" } }
+            },
+            "duration": {
+              "$type": "duration",
+              "fast": { "$value": { "value": 120, "unit": "ms" } },
+              "slow": { "$value": { "value": 300, "unit": "ms" } }
             }
           },
           "font": {
             "$type": "fontFamily",
-            "interface": { "$value": ["Noto Sans","sans-serif"] }
+            "interface": { "$value": ["Noto Sans","sans-serif"] },
+            "size": {
+              "$type": "dimension",
+              "label": { "$value": { "value": 11, "unit": "px" } },
+              "caption": { "$value": { "value": 12, "unit": "px" } },
+              "control": { "$value": { "value": 13, "unit": "px" } },
+              "prose": { "$value": { "value": 14, "unit": "px" } },
+              "h3": { "$value": { "value": 15, "unit": "px" } },
+              "h2": { "$value": { "value": 19, "unit": "px" } },
+              "h1": { "$value": { "value": 26, "unit": "px" } }
+            },
+            "line-height": {
+              "interface": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+              "body": { "$type": "number", "$value": 1.55 }
+            }
           }
         }
       ]

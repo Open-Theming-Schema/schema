@@ -96,3 +96,33 @@ export function walk(x, fn, path = '') {
   if (Array.isArray(x)) x.forEach((e, i) => walk(e, fn, `${path}[${i}]`));
   else if (isObject(x)) for (const [k, v] of Object.entries(x)) walk(v, fn, `${path}.${k}`);
 }
+
+// Check the rules of the vendor group (spec section 2.5) and return a list of problems.
+// The contents of a vendor sub-group are not checked. A schema role must not alias a vendor token.
+export function checkVendor(sheet) {
+  const problems = [];
+  const parts = [...sheet.sets.base.sources, ...Object.values(sheet.modifiers.scheme.contexts).flat()];
+  for (const part of parts) {
+    if (!('vendor' in part)) continue;
+    const v = part.vendor;
+    if (!isObject(v) || isToken(v)) { problems.push('vendor is not a group'); continue; }
+    for (const [name, sub] of Object.entries(v)) {
+      if (name.startsWith('$')) continue;
+      if (name.includes('.')) problems.push(`vendor sub-group name ${name} contains a dot`);
+      if (!isObject(sub) || isToken(sub)) problems.push(`vendor.${name} is not a group`);
+    }
+  }
+  const rolePaths = new Set(rolesFile.roles.map((r) => r.path));
+  for (const scheme of ['light', 'dark']) {
+    let tree = {};
+    for (const src of sourcesFor(sheet, scheme)) tree = merge(tree, src);
+    const flat = flatten(tree, undefined, '', {});
+    for (const [path, tok] of Object.entries(flat)) {
+      const m = typeof tok.$value === 'string' && /^\{([^{}]+)\}$/.exec(tok.$value);
+      if (rolePaths.has(path) && m && (m[1] === 'vendor' || m[1].startsWith('vendor.'))) {
+        problems.push(`${path} aliases the vendor token ${m[1]}`);
+      }
+    }
+  }
+  return [...new Set(problems)];
+}

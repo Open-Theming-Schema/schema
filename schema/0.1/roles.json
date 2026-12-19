@@ -528,6 +528,48 @@
       "description": "The default corner radius."
     },
     {
+      "path": "metrics.icon-button.size",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width and height of a button that holds only an icon."
+    },
+    {
+      "path": "metrics.title-bar.height",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The height of the window title bar that a desktop draws."
+    },
+    {
+      "path": "metrics.border.width",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width of a border."
+    },
+    {
+      "path": "metrics.focus-ring.width",
+      "$type": "dimension",
+      "core": false,
+      "group": "metrics",
+      "description": "The width of the focus ring."
+    },
+    {
+      "path": "metrics.duration.fast",
+      "$type": "duration",
+      "core": false,
+      "group": "metrics",
+      "description": "The short duration: a state that changes under the pointer."
+    },
+    {
+      "path": "metrics.duration.slow",
+      "$type": "duration",
+      "core": false,
+      "group": "metrics",
+      "description": "The long duration: something that was not there and now is."
+    },
+    {
       "path": "font.interface",
       "$type": "fontFamily",
       "core": false,
@@ -540,6 +582,69 @@
       "core": false,
       "group": "font",
       "description": "The font for code and terminals."
+    },
+    {
+      "path": "font.size.label",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for uppercase section labels."
+    },
+    {
+      "path": "font.size.caption",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for captions, footers and shortcut hints."
+    },
+    {
+      "path": "font.size.control",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for buttons, inputs, menus, list rows and tabs."
+    },
+    {
+      "path": "font.size.prose",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for running prose."
+    },
+    {
+      "path": "font.size.h3",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 3 heading."
+    },
+    {
+      "path": "font.size.h2",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 2 heading."
+    },
+    {
+      "path": "font.size.h1",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The text size for a level 1 heading."
+    },
+    {
+      "path": "font.line-height.interface",
+      "$type": "dimension",
+      "core": false,
+      "group": "font",
+      "description": "The line height of interface text, as a length."
+    },
+    {
+      "path": "font.line-height.body",
+      "$type": "number",
+      "core": false,
+      "group": "font",
+      "description": "The line height of body text, as a ratio of the text size."
     }
   ]
 }
