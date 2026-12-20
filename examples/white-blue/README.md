@@ -32,6 +32,8 @@ The theme sets one font, `"Noto Sans", sans-serif`, and a list item height of 35
 | `text.heading` | alias of `accent.default` | headings in notes and in the sidebar are drawn in the accent |
 | `text.on-navigation` | alias of `text.body` | sidebar text at rest is the text colour |
 | `text.on-fill` | `#ffffff` | the text on the accent hover fill |
+| `text.on-navigation-hover` | alias of `text.on-fill` | the text on a hovered item is white, on the accent hover fill |
+| `text.on-selected` | alias of `text.on-fill` | the sheet gives no `surface.selected`, so a selected row falls back to the hover fill, the accent, and its text is white like the text on that fill |
 | `border.default` | `#ededed` | `--color-border` |
 | `border.control` | alias of `border.default` | the search field's border is `--color-border` |
 | `accent.default` | `#00acff` | `--color-accent` |
@@ -64,6 +66,6 @@ value for each.
 
 - The theme has no dark scheme. The `dark` context is empty (`[]`), so the dark scheme is the same as the light
   scheme. The `light` context is empty too, because every role is in `base`.
-- Optional groups other than `metrics.row.height` and `font.interface` are left out: the theme defines no
+- Optional groups other than `metrics.row.height`, `font.interface` and the two `text` roles above are left out: the theme defines no
   `shell`, `syntax`, `chart`, `terminal` colours, no spacing scale and no monospace font. The theme's font sizes
   (16px and 20px) and corner radii (5px and 3px) are not yet matched to roles, so they are not used.
