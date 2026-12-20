@@ -126,3 +126,19 @@ export function checkVendor(sheet) {
   }
   return [...new Set(problems)];
 }
+
+// Resolve one role of a resolved sheet (the map from resolveSheet). If the sheet leaves an optional role out,
+// follow its fallback (spec section 3.3). Returns undefined when the role is absent and has no fallback.
+export function resolveRole(flat, path) {
+  const seen = [];
+  let p = path;
+  while (p !== undefined) {
+    if (seen.includes(p)) throw new Error(`fallback cycle: ${[...seen, p].join(' -> ')}`);
+    seen.push(p);
+    if (p in flat) return flat[p];
+    const role = roles.find((r) => r.path === p);
+    if (!role) throw new Error(`unknown role ${p}`);
+    p = role.fallback;
+  }
+  return undefined;
+}

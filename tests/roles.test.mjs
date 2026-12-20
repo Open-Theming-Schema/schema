@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { roles, rolesFile, root } from './lib.mjs';
+import { roles, rolesFile, root, resolveRole } from './lib.mjs';
 
 test('roles.json is well formed', () => {
   assert.equal(rolesFile.schema, '0.1');
@@ -66,4 +66,54 @@ test('vendors.json is well formed and the spec lists every known name', () => {
     assert.ok(v.description.length > 0, v.name);
     assert.ok(spec.includes('`' + v.name + '`'), `spec does not list ${v.name}`);
   }
+});
+
+test('fallbacks: only on optional roles, to an existing role of the same type', () => {
+  const byPath = Object.fromEntries(roles.map((r) => [r.path, r]));
+  for (const r of roles) {
+    if (!('fallback' in r)) continue;
+    assert.equal(r.core, false, `${r.path} is core and has a fallback`);
+    assert.equal(typeof r.fallback, 'string', r.path);
+    const target = byPath[r.fallback];
+    assert.ok(target, `${r.path} falls back to ${r.fallback}, which is not a role`);
+    assert.equal(target.$type, r.$type, `${r.path} and its fallback ${r.fallback} differ in type`);
+  }
+});
+
+test('fallbacks: every chain ends at a core role, with no cycle', () => {
+  const byPath = Object.fromEntries(roles.map((r) => [r.path, r]));
+  for (const r of roles.filter((x) => 'fallback' in x)) {
+    const trail = [r.path];
+    let cur = byPath[r.fallback];
+    while (cur && !cur.core) {
+      assert.ok(!trail.includes(cur.path), `fallback cycle: ${[...trail, cur.path].join(' -> ')}`);
+      trail.push(cur.path);
+      assert.ok('fallback' in cur, `${r.path}: the chain stops at ${cur.path}, which is optional and has no fallback`);
+      cur = byPath[cur.fallback];
+    }
+    assert.ok(cur && cur.core, `${r.path}: the chain does not end at a core role`);
+  }
+});
+
+test('the two fallback roles are in roles.json and the spec', () => {
+  const want = { 'surface.selected': 'surface.navigation-hover', 'accent.visited': 'accent.default' };
+  const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
+  for (const [path, fb] of Object.entries(want)) {
+    const r = roles.find((x) => x.path === path);
+    assert.ok(r, `${path} missing`);
+    assert.equal(r.$type, 'color');
+    assert.equal(r.core, false);
+    assert.equal(r.fallback, fb);
+    assert.ok(spec.includes(`| \`${path}\` | color |`) && spec.includes(`| \`${fb}\` |`), `spec row for ${path}`);
+  }
+});
+
+test('resolveRole follows a fallback, and returns the role itself when it is given', () => {
+  const c = (hex) => ({ $type: 'color', $value: { hex } });
+  const flat = { 'surface.navigation-hover': c('#111111'), 'accent.default': c('#222222') };
+  assert.deepEqual(resolveRole(flat, 'surface.selected'), c('#111111'));
+  assert.deepEqual(resolveRole(flat, 'accent.visited'), c('#222222'));
+  flat['accent.visited'] = c('#333333');
+  assert.deepEqual(resolveRole(flat, 'accent.visited'), c('#333333'));
+  assert.equal(resolveRole(flat, 'shell.default'), undefined);
 });
