@@ -114,12 +114,21 @@ const halon = () => read(join(root, 'examples/halon/halon.otheme.json'));
 const whiteBlue = () => read(join(root, 'examples/white-blue/white-blue.otheme.json'));
 
 for (const scheme of ['light', 'dark']) {
-  test(`white-blue gives neither fallback role and resolves both through the fallbacks (${scheme})`, () => {
+  test(`white-blue gives neither surface.selected nor accent.visited and resolves both through the fallbacks (${scheme})`, () => {
     const flat = resolveSheet(whiteBlue(), scheme);
     assert.ok(!('surface.selected' in flat) && !('accent.visited' in flat));
     assert.deepEqual(resolveRole(flat, 'surface.selected'), flat['surface.navigation-hover']);
     assert.deepEqual(resolveRole(flat, 'accent.visited'), flat['accent.default']);
     assert.equal(resolveRole(flat, 'accent.visited').$value.hex, '#00acff');
+  });
+
+  test(`white-blue gives the text on a hovered or selected row as its on-fill white (${scheme})`, () => {
+    const flat = resolveSheet(whiteBlue(), scheme);
+    for (const path of ['text.on-navigation-hover', 'text.on-selected']) {
+      assert.ok(path in flat, `${path} missing`);
+      assert.deepEqual(resolveRole(flat, path), flat['text.on-fill']);
+      assert.equal(resolveRole(flat, path).$value.hex, '#ffffff');
+    }
   });
 
   test(`Halon resolves its own surface.selected and accent.visited (${scheme})`, () => {
@@ -128,5 +137,13 @@ for (const scheme of ['light', 'dark']) {
     assert.deepEqual(resolveRole(flat, 'surface.selected'), flat[scheme === 'light' ? 'surface.navigation-hover' : 'border.default']);
     assert.deepEqual(resolveRole(flat, 'accent.visited'), flat['badge-experimental']);
     assert.equal(flat['accent.visited'].$value.hex, scheme === 'light' ? '#7c3aed' : '#a78bfa');
+  });
+
+  test(`Halon gives neither text role for a hovered or selected row and falls back to heading text (${scheme})`, () => {
+    const flat = resolveSheet(halon(), scheme);
+    for (const path of ['text.on-navigation-hover', 'text.on-selected']) {
+      assert.ok(!(path in flat), `${path} is given`);
+      assert.deepEqual(resolveRole(flat, path), flat['text.heading']);
+    }
   });
 }

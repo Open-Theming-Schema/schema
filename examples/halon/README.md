@@ -20,6 +20,9 @@ differ, Halon's repository is right.
   `{border.default}` in the dark scheme. `accent.visited` is `{badge-experimental}` in both schemes, so it has the
   violet of that token (`#7c3aed` light, `#a78bfa` dark). The white-blue example gives neither role and relies on
   the fallbacks.
+- `text.on-navigation-hover` and `text.on-selected` are optional roles that have a fallback too. Halon gives
+  neither, so a reader uses `text.heading`, the colour Halon gives active and selected labels. The white-blue
+  example gives both, as an alias of `{text.on-fill}`.
 - `badge-experimental` is not a role of the schema. It is an extra token of this style, outside the schema's
   groups, to show rule 5: a reader that does not know it ignores it.
 
@@ -52,5 +55,6 @@ differ, Halon's repository is right.
 ## Left out
 
 Every optional group of the schema has values in Halon, except `chart.series.7` and `chart.series.8` (see above).
+`text.on-navigation-hover` and `text.on-selected` are left out on purpose: Halon relies on their fallback.
 Halon tokens that have no role in the schema are not in the sheet: `--row-selected`, the `--fill-*` colours,
 `--frame-height`, `--sidebar-width`, the text sizes, the line heights, the layers and the durations.

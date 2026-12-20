@@ -95,8 +95,11 @@ test('fallbacks: every chain ends at a core role, with no cycle', () => {
   }
 });
 
-test('the two fallback roles are in roles.json and the spec', () => {
-  const want = { 'surface.selected': 'surface.navigation-hover', 'accent.visited': 'accent.default' };
+test('the fallback roles are in roles.json and the spec', () => {
+  const want = {
+    'surface.selected': 'surface.navigation-hover', 'accent.visited': 'accent.default',
+    'text.on-navigation-hover': 'text.heading', 'text.on-selected': 'text.heading',
+  };
   const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
   for (const [path, fb] of Object.entries(want)) {
     const r = roles.find((x) => x.path === path);
@@ -110,9 +113,13 @@ test('the two fallback roles are in roles.json and the spec', () => {
 
 test('resolveRole follows a fallback, and returns the role itself when it is given', () => {
   const c = (hex) => ({ $type: 'color', $value: { hex } });
-  const flat = { 'surface.navigation-hover': c('#111111'), 'accent.default': c('#222222') };
+  const flat = { 'surface.navigation-hover': c('#111111'), 'accent.default': c('#222222'), 'text.heading': c('#444444') };
   assert.deepEqual(resolveRole(flat, 'surface.selected'), c('#111111'));
   assert.deepEqual(resolveRole(flat, 'accent.visited'), c('#222222'));
+  assert.deepEqual(resolveRole(flat, 'text.on-navigation-hover'), c('#444444'));
+  assert.deepEqual(resolveRole(flat, 'text.on-selected'), c('#444444'));
+  flat['text.on-selected'] = c('#555555');
+  assert.deepEqual(resolveRole(flat, 'text.on-selected'), c('#555555'));
   flat['accent.visited'] = c('#333333');
   assert.deepEqual(resolveRole(flat, 'accent.visited'), c('#333333'));
   assert.equal(resolveRole(flat, 'shell.default'), undefined);
