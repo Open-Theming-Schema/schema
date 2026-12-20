@@ -35,7 +35,7 @@ The theme sets one font, `"Noto Sans", sans-serif`, and a list item height of 35
 | `text.on-navigation-hover` | alias of `text.on-fill` | the text on a hovered item is white, on the accent hover fill |
 | `text.on-selected` | alias of `text.on-fill` | the sheet gives no `surface.selected`, so a selected row falls back to the hover fill, the accent, and its text is white like the text on that fill |
 | `border.default` | `#ededed` | `--color-border` |
-| `border.control` | alias of `border.default` | the search field's border is `--color-border` |
+| `border.control` | `#8792a3` | not from the source themes, whose `--color-border` left an unchecked box near invisible on white (1.2:1); a blue-grey at about 3.2:1 |
 | `accent.default` | `#00acff` | `--color-accent` |
 | `metrics.row.height` | 35px | the default of the item height setting |
 | `font.interface` | `Noto Sans`, `sans-serif` | the theme's font |
