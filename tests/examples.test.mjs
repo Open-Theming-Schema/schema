@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basename } from 'node:path';
-import { checkVendor, roles, exampleFiles, read, resolveSheet, walk, isToken } from './lib.mjs';
+import { basename, join } from 'node:path';
+import { checkVendor, roles, exampleFiles, read, resolveSheet, walk, isToken, root, resolveRole } from './lib.mjs';
 
 const files = exampleFiles();
 const core = roles.filter((r) => r.core);
@@ -109,3 +109,24 @@ test('the resolver reports a cycle', async () => {
     a: { $type: 'color', $value: '{b}' }, b: { $type: 'color', $value: '{a}' },
   }), /cycle/);
 });
+
+const halon = () => read(join(root, 'examples/halon/halon.otheme.json'));
+const whiteBlue = () => read(join(root, 'examples/white-blue/white-blue.otheme.json'));
+
+for (const scheme of ['light', 'dark']) {
+  test(`white-blue gives neither fallback role and resolves both through the fallbacks (${scheme})`, () => {
+    const flat = resolveSheet(whiteBlue(), scheme);
+    assert.ok(!('surface.selected' in flat) && !('accent.visited' in flat));
+    assert.deepEqual(resolveRole(flat, 'surface.selected'), flat['surface.navigation-hover']);
+    assert.deepEqual(resolveRole(flat, 'accent.visited'), flat['accent.default']);
+    assert.equal(resolveRole(flat, 'accent.visited').$value.hex, '#00acff');
+  });
+
+  test(`Halon resolves its own surface.selected and accent.visited (${scheme})`, () => {
+    const flat = resolveSheet(halon(), scheme);
+    assert.ok('surface.selected' in flat && 'accent.visited' in flat);
+    assert.deepEqual(resolveRole(flat, 'surface.selected'), flat[scheme === 'light' ? 'surface.navigation-hover' : 'border.default']);
+    assert.deepEqual(resolveRole(flat, 'accent.visited'), flat['badge-experimental']);
+    assert.equal(flat['accent.visited'].$value.hex, scheme === 'light' ? '#7c3aed' : '#a78bfa');
+  });
+}

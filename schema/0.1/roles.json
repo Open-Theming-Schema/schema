@@ -1,6 +1,6 @@
 {
   "schema": "0.1",
-  "description": "Every role of the Open Theming Schema, version 0.1 (DRAFT). core: a sheet must give the role. Not core: a sheet may leave it out.",
+  "description": "Every role of the Open Theming Schema, version 0.1 (DRAFT). core: a sheet must give the role. Not core: a sheet may leave it out. fallback: on an optional role, another role that a reader uses when a sheet leaves the role out.",
   "roles": [
     {
       "path": "surface.root",
@@ -43,6 +43,14 @@
       "core": true,
       "group": "surface",
       "description": "The backdrop behind a dialog."
+    },
+    {
+      "path": "surface.selected",
+      "$type": "color",
+      "core": false,
+      "group": "surface",
+      "description": "The tint of a selected row of data.",
+      "fallback": "surface.navigation-hover"
     },
     {
       "path": "text.heading",
@@ -134,6 +142,14 @@
       "core": true,
       "group": "accent",
       "description": "The focus outline and text selection."
+    },
+    {
+      "path": "accent.visited",
+      "$type": "color",
+      "core": false,
+      "group": "accent",
+      "description": "The colour of a visited link.",
+      "fallback": "accent.default"
     },
     {
       "path": "status.success",

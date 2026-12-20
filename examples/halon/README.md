@@ -15,6 +15,11 @@ differ, Halon's repository is right.
   `{surface.secondary}`, `border.focus` is `{accent.default}`, and `chart.series.1` is `{accent.default}`.
   In the light scheme `shell.default` is `{surface.secondary}` and `shell.card` is `{surface.default}`; in the
   dark scheme they have their own colours.
+- `surface.selected` and `accent.visited` are optional roles that have a fallback (spec section 3.3). Halon
+  gives its own values. `surface.selected` is `{surface.navigation-hover}` in the light scheme and
+  `{border.default}` in the dark scheme. `accent.visited` is `{badge-experimental}` in both schemes, so it has the
+  violet of that token (`#7c3aed` light, `#a78bfa` dark). The white-blue example gives neither role and relies on
+  the fallbacks.
 - `badge-experimental` is not a role of the schema. It is an extra token of this style, outside the schema's
   groups, to show rule 5: a reader that does not know it ignores it.
 
