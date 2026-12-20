@@ -2,7 +2,7 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "version": "2025.10",
   "name": "Halon",
-  "description": "The Halon style as a token sheet: slate greys and a single blue.",
+  "description": "The Halon style as a token sheet: slate greys and a single blue. License: GPL-3.0-or-later (SPDX), the Halon style's own licence, not the MIT licence of the repository this copy sits in.",
   "sets": {
     "base": {
       "$extensions": {
@@ -111,6 +111,21 @@
             "x-app": {
               "top-bar": {
                 "height": { "$type": "dimension", "$value": { "value": 49, "unit": "px" } }
+              },
+              "sidebar": {
+                "width": { "$type": "dimension", "$value": { "value": 248, "unit": "px" } }
+              },
+              "table": {
+                "header-height": { "$type": "dimension", "$value": { "value": 34, "unit": "px" } },
+                "cell-padding-y": { "$type": "dimension", "$value": "{metrics.space.3}" }
+              },
+              "layer": {
+                "$type": "number",
+                "sticky": { "$value": 100 },
+                "menu": { "$value": 200 },
+                "modal": { "$value": 300 },
+                "toast": { "$value": 400 },
+                "tooltip": { "$value": 500 }
               }
             }
           }
@@ -131,7 +146,7 @@
               "secondary": { "$value": { "colorSpace": "srgb", "components": [0.9451, 0.9608, 0.9765], "hex": "#f1f5f9" } },
               "navigation-hover": { "$value": { "colorSpace": "srgb", "components": [0.8863, 0.9098, 0.9412], "hex": "#e2e8f0" } },
               "selected": { "$value": "{surface.navigation-hover}" },
-              "overlay": { "$value": { "colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.45, "hex": "#0f172a" } }
+              "overlay": { "$value": { "colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.4, "hex": "#0f172a" } }
             },
             "text": {
               "$type": "color",
@@ -220,7 +235,7 @@
               "secondary": { "$value": { "colorSpace": "srgb", "components": [0.0235, 0.0431, 0.0784], "hex": "#060b14" } },
               "navigation-hover": { "$value": { "colorSpace": "srgb", "components": [0.0627, 0.1059, 0.1765], "hex": "#101b2d" } },
               "selected": { "$value": "{border.default}" },
-              "overlay": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000" } }
+              "overlay": { "$value": { "colorSpace": "srgb", "components": [0.0588, 0.0902, 0.1647], "alpha": 0.4, "hex": "#0f172a" } }
             },
             "text": {
               "$type": "color",

@@ -1,5 +1,10 @@
 # Halon, as a token sheet
 
+**Licence: GPL-3.0-or-later.** This folder holds the Halon style's token sheet, copied from the Halon style at
+commit `61933b1e5722401339f96c0b2e964ea45c0fb323` (Halon's `halon/halon.otheme.json`). It is licensed
+`GPL-3.0-or-later` (SPDX), as Halon's own licence file, [LICENSE](LICENSE) in this folder, and its package
+metadata state. It is not covered by this repository's MIT licence. The rest of this repository is MIT.
+
 [`halon.otheme.json`](halon.otheme.json) is the Halon style written as a token sheet for the Open Theming
 Schema, version 0.1 (a draft).
 
@@ -44,9 +49,9 @@ differ, Halon's repository is right.
 
 ## Where Halon's sources disagree
 
-- `surface.overlay`: the GTK files and the design guide say `rgba(15, 23, 42, 0.45)` (light) and
-  `rgba(0, 0, 0, 0.6)` (dark). The web tokens use `rgba(15, 23, 42, 0.4)` in both schemes. This sheet follows the
-  GTK files and the design guide.
+- `surface.overlay`: Halon's sheet uses `rgba(15, 23, 42, 0.4)` in both schemes, as the web tokens do. The GTK
+  files and the design guide say `0.45` (light) and `rgba(0, 0, 0, 0.6)` (dark). The sheet follows Halon's own
+  sheet, which is the source.
 - `shadow.*`: the web tokens draw `card` with a second, fainter layer. A sheet gives one colour per role, so
   only the first layer's colour is used. It matches the design guide.
 - Halon's generated `tokens.json` rounds alpha to 8-bit hex (for example `0.45` is `#0f172a73`). This sheet uses
@@ -56,5 +61,5 @@ differ, Halon's repository is right.
 
 Every optional group of the schema has values in Halon, except `chart.series.7` and `chart.series.8` (see above).
 `text.on-navigation-hover` and `text.on-selected` are left out on purpose: Halon relies on their fallback.
-Halon tokens that have no role in the schema are not in the sheet: `--row-selected`, the `--fill-*` colours,
-`--frame-height`, `--sidebar-width`, the text sizes, the line heights, the layers and the durations.
+Halon tokens that have no role in the schema are kept as vendor tokens (for example the sidebar width, the table
+sizes and the layers, under `vendor`) or are not in the sheet (`--row-selected` and the `--fill-*` colours).
