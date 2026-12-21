@@ -40,6 +40,11 @@ The theme sets one font, `"Noto Sans", sans-serif`, and a list item height of 35
 | `metrics.row.height` | 35px | the default of the item height setting |
 | `font.interface` | `Noto Sans`, `sans-serif` | the theme's font |
 
+If `surface.selected` is given a light colour, such as the Joplin theme's `#ededed`, `text.on-selected` must be set
+to a dark text colour, such as an alias of `text.body`: the white it is now cannot be read on a light grey (1.2:1
+on `#ededed`). Leaving `text.on-selected` out does not help, because the specification's fallback for it is
+`text.heading`, which in this sheet is the accent (2.1:1 on `#ededed`).
+
 ## Not yet chosen
 
 The Joplin theme has no colour for these core roles. Each is an alias, so the sheet is complete. Choose a real

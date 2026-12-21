@@ -41,7 +41,7 @@ Design Tokens Community Group or the W3C.
 - [`spec/0.1.md`](spec/0.1.md): the written specification, version 0.1 (a draft).
 - [`schema/0.1/roles.json`](schema/0.1/roles.json): every role as data: its path, type, whether it is core, its
   group and its meaning. The tests read this file.
-- [`examples/halon`](examples/halon): the Halon style as a token sheet. It is GPL-3.0 and belongs to the Halon style.
+- [`examples/halon`](examples/halon): the Halon style as a token sheet. It is GPL-3.0-or-later and belongs to the Halon style.
 - [`examples/white-blue`](examples/white-blue): a second example, from the Joplin "White Theme". It is MIT. It is a work in
   progress.
 - [`tests`](tests): run `npm test` (Node 24 or later, no dependencies). They check that the examples follow the
