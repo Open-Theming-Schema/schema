@@ -113,6 +113,33 @@ test('the resolver reports a cycle', async () => {
 const halon = () => read(join(root, 'examples/halon/halon.otheme.json'));
 const whiteBlue = () => read(join(root, 'examples/white-blue/white-blue.otheme.json'));
 
+// White-blue with one vendor token that aliases `target`.
+const whiteBlueAliasing = (target) => {
+  const sheet = whiteBlue();
+  sheet.sets.base.sources.push({ vendor: { demo: { tint: { $type: 'color', $value: `{${target}}` } } } });
+  return sheet;
+};
+
+for (const scheme of ['light', 'dark']) {
+  test(`an alias to an optional role the sheet leaves out resolves to the role's fallback (${scheme})`, () => {
+    const flat = resolveSheet(whiteBlueAliasing('accent.visited'), scheme);
+    assert.ok(!('accent.visited' in flat));
+    assert.deepEqual(flat['vendor.demo.tint'], flat['accent.default']);
+    // terminal.magenta falls back to accent.visited, also left out, and that to accent.default.
+    assert.deepEqual(resolveSheet(whiteBlueAliasing('terminal.magenta'), scheme)['vendor.demo.tint'], flat['accent.default']);
+  });
+}
+
+test('the resolver still reports an alias to a path that is neither in the sheet nor a role', () => {
+  assert.throws(() => resolveSheet(whiteBlueAliasing('accent.nowhere'), 'light'), /alias target does not exist: accent\.nowhere/);
+});
+
+test('the resolver reports a cycle through a fallback', () => {
+  const sheet = whiteBlue();
+  sheet.sets.base.sources[0].accent.default.$value = '{accent.visited}';
+  assert.throws(() => resolveSheet(sheet, 'light'), /alias cycle: (.* -> )?accent\.default -> accent\.visited -> accent\.default$/);
+});
+
 for (const scheme of ['light', 'dark']) {
   test(`white-blue gives neither surface.selected nor accent.visited and resolves both through the fallbacks (${scheme})`, () => {
     const flat = resolveSheet(whiteBlue(), scheme);

@@ -62,23 +62,35 @@ export function flatten(tree, type, prefix, out) {
   return out;
 }
 
-// Resolve every {a.b} alias in a flat map. Throws on a missing target, a type mismatch or a cycle.
+// Resolve every {a.b} alias in a flat map. An alias to an optional role that the sheet leaves out resolves to
+// that role's fallback (spec section 3.3). Throws on a missing target, a type mismatch or a cycle, fallbacks
+// included.
 export function resolveAliases(flat) {
   const done = {};
   const walk = (path, trail) => {
     if (path in done) return done[path];
     if (trail.includes(path)) throw new Error(`alias cycle: ${[...trail, path].join(' -> ')}`);
     const tok = flat[path];
-    if (!tok) throw new Error(`alias target does not exist: ${path}`);
     const m = typeof tok.$value === 'string' && /^\{([^{}]+)\}$/.exec(tok.$value);
     let res;
     if (m) {
-      const target = walk(m[1], [...trail, path]);
+      const target = reach(m[1], [...trail, path]);
       if (target.$type !== tok.$type) throw new Error(`${path} (${tok.$type}) aliases ${m[1]} (${target.$type})`);
       res = { $type: tok.$type, $value: target.$value };
     } else res = tok;
     done[path] = res;
     return res;
+  };
+  // The sheet's token at a path, or, for an optional role the sheet leaves out, the first token along its fallbacks.
+  const reach = (path, trail) => {
+    for (let p = path, steps = trail; ; ) {
+      if (p in flat) return walk(p, steps);
+      if (steps.includes(p)) throw new Error(`alias cycle: ${[...steps, p].join(' -> ')}`);
+      const next = roles.find((r) => r.path === p)?.fallback;
+      if (!next) throw new Error(`alias target does not exist: ${p}`);
+      steps = [...steps, p];
+      p = next;
+    }
   };
   for (const p of Object.keys(flat)) walk(p, []);
   return done;
