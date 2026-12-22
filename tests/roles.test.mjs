@@ -124,3 +124,35 @@ test('resolveRole follows a fallback, and returns the role itself when it is giv
   assert.deepEqual(resolveRole(flat, 'accent.visited'), c('#333333'));
   assert.equal(resolveRole(flat, 'shell.default'), undefined);
 });
+
+test('every terminal role has a fallback, and each bright colour falls back to its normal colour', () => {
+  const want = {
+    'terminal.black': 'text.on-light', 'terminal.red': 'status.danger', 'terminal.green': 'status.success',
+    'terminal.yellow': 'status.warning', 'terminal.blue': 'accent.default', 'terminal.magenta': 'accent.visited',
+    'terminal.cyan': 'status.info', 'terminal.white': 'text.secondary',
+  };
+  const spec = readFileSync(join(root, 'spec/0.1.md'), 'utf8');
+  const terminal = roles.filter((r) => r.group === 'terminal');
+  assert.equal(terminal.length, 16);
+  for (const r of terminal) {
+    const name = r.path.slice('terminal.'.length);
+    const fb = name.startsWith('bright-') ? `terminal.${name.slice('bright-'.length)}` : want[r.path];
+    assert.equal(r.fallback, fb, r.path);
+    assert.ok(spec.includes(`| \`${r.path}\` | color | ${r.description} | \`${fb}\` |`), `spec row for ${r.path}`);
+  }
+});
+
+test('resolveRole gives all sixteen terminal colours from a sheet with none of them', () => {
+  const c = (hex) => ({ $type: 'color', $value: { hex } });
+  const flat = {
+    'text.on-light': c('#000001'), 'text.secondary': c('#000002'), 'status.danger': c('#000003'),
+    'status.success': c('#000004'), 'status.warning': c('#000005'), 'accent.default': c('#000006'), 'status.info': c('#000007'),
+  };
+  assert.deepEqual(resolveRole(flat, 'terminal.bright-black'), c('#000001'));
+  assert.deepEqual(resolveRole(flat, 'terminal.bright-white'), c('#000002'));
+  assert.deepEqual(resolveRole(flat, 'terminal.bright-magenta'), c('#000006'));
+  assert.deepEqual(resolveRole(flat, 'terminal.cyan'), c('#000007'));
+  flat['terminal.white'] = c('#000008');
+  assert.deepEqual(resolveRole(flat, 'terminal.bright-white'), c('#000008'));
+  for (const r of roles.filter((x) => x.group === 'terminal')) assert.ok(resolveRole(flat, r.path), r.path);
+});
