@@ -147,3 +147,26 @@ for (const scheme of ['light', 'dark']) {
     }
   });
 }
+
+for (const scheme of ['light', 'dark']) {
+  test(`white-blue gives no terminal colour and resolves all sixteen through the fallbacks (${scheme})`, () => {
+    const flat = resolveSheet(whiteBlue(), scheme);
+    const terminal = roles.filter((r) => r.group === 'terminal');
+    assert.equal(terminal.length, 16);
+    for (const r of terminal) {
+      assert.ok(!(r.path in flat), `${r.path} is given`);
+      assert.equal(resolveRole(flat, r.path).$type, 'color', r.path);
+    }
+    assert.deepEqual(resolveRole(flat, 'terminal.red'), flat['status.danger']);
+    assert.deepEqual(resolveRole(flat, 'terminal.bright-black'), flat['text.on-light']);
+    assert.deepEqual(resolveRole(flat, 'terminal.bright-white'), flat['text.secondary']);
+  });
+
+  test(`Halon gives all sixteen terminal colours itself (${scheme})`, () => {
+    const flat = resolveSheet(halon(), scheme);
+    for (const r of roles.filter((x) => x.group === 'terminal')) {
+      assert.ok(r.path in flat, `${r.path} missing`);
+      assert.deepEqual(resolveRole(flat, r.path), flat[r.path]);
+    }
+  });
+}

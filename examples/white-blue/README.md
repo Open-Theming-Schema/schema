@@ -74,3 +74,6 @@ value for each.
 - Optional groups other than `metrics.row.height`, `font.interface` and the two `text` roles above are left out: the theme defines no
   `shell`, `syntax`, `chart`, `terminal` colours, no spacing scale and no monospace font. The theme's font sizes
   (16px and 20px) and corner radii (5px and 3px) are not yet matched to roles, so they are not used.
+- A reader takes the sixteen `terminal` colours from their fallbacks (specification section 3.3). Every `status`
+  role and the accent are `#00acff` in this sheet, so red, green, yellow, blue, magenta and cyan all come out that
+  blue, and black and white both come out `#222222`.
